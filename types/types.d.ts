@@ -566,9 +566,9 @@ interface IEditorOptions {
      * Form configuration options
      */
     formOptions: {
-        bubble: IFormOptions;
-        inline: IFormOptions;
-        main: IFormOptions;
+        bubble: Partial<IFormOptions>;
+        inline: Partial<IFormOptions>;
+        main: Partial<IFormOptions>;
     };
     /**
      * Internationalisation options for Editor. All client-side strings that the
@@ -2884,7 +2884,7 @@ interface EditorButtonConfig {
     /** The message to show in the edit form */
     formMessage?: string;
     /** Form options to configure the behaviour of the form */
-    formOptions?: IFormOptions;
+    formOptions?: Partial<IFormOptions>;
     /** The title to give the edit form */
     formTitle?: string;
 }
