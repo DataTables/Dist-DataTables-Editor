@@ -1316,11 +1316,13 @@ const datatable = util.object.assignDeep({}, baseFieldType, {
             // Select init
             DataTable.select.init(api);
             // Append side button controls
-            side.append(containerNode.find('div.dt-search'))
-                .append(containerNode.find('div.dt-buttons'))
-                .append(containerNode.find('div.dt-info'));
-            containerNode.find('div.dt-layout-cell:empty').remove();
-            containerNode.find('div.dt-layout-row:empty').remove();
+            if (datatable.moveControls) {
+                side.append(containerNode.find('div.dt-search'))
+                    .append(containerNode.find('div.dt-buttons'))
+                    .append(containerNode.find('div.dt-info'));
+                containerNode.find('div.dt-layout-cell:empty').remove();
+                containerNode.find('div.dt-layout-row:empty').remove();
+            }
         });
         let dt = new DataTable(table.get(0), util.object.assign({
             buttons: [],
@@ -1332,23 +1334,10 @@ const datatable = util.object.assignDeep({}, baseFieldType, {
             ],
             deferRender: true,
             language: {
-                paginate: {
-                    next: '>',
-                    previous: '<'
-                },
                 search: '',
                 searchPlaceholder: 'Search'
             },
-            layout: {
-                top: hasButtons
-                    ? ['search', 'buttons', 'info']
-                    : ['search', 'info'],
-                bottom: ['paging'],
-                bottomStart: null,
-                bottomEnd: null,
-                topStart: null,
-                topEnd: null
-            },
+            layout: hasButtons ? { topStart: 'buttons' } : {},
             lengthChange: false,
             select: {
                 style: conf.multiple ? 'os' : 'single'
@@ -1430,6 +1419,7 @@ const datatable = util.object.assignDeep({}, baseFieldType, {
         datatable._jumpToFirst(conf, this);
         triggerChange(Dom.s(conf.dt.table().container()));
     },
+    moveControls: true,
     tableClass: '',
     update(conf, options, append) {
         datatable._addOptions(conf, options, append);
@@ -4004,7 +3994,7 @@ function one(name, fn) {
  * @returns Editor instance
  */
 function open() {
-    DataTable.plus('2026-12-18', 'editor');
+    DataTable.plus('2026-12-21', 'editor');
     // Insert the display elements in order
     this._displayReorder();
     // Define how to do a close
@@ -5314,7 +5304,7 @@ function _edit(items, editFields, type, formOptions, setupDone) {
     let usedFields = [];
     let includeInOrder;
     let editData = {};
-    DataTable.plus('2026-12-18', 'editor');
+    DataTable.plus('2026-12-21', 'editor');
     this.s.editFields = editFields;
     this.s.editData = editData;
     this.s.modifier = items;
@@ -6212,7 +6202,7 @@ function _submit(successCallback, errorCallback, formatdata, hide) {
     let opts = this.s.editOpts;
     let changedSubmit = opts.submit;
     let submitParamsLocal;
-    DataTable.plus('2026-12-18', 'editor');
+    DataTable.plus('2026-12-21', 'editor');
     // First - are any of the fields currently "processing"? If so, then we
     // want to let them complete before submitting
     if (this._noProcessing(arguments) === false) {
